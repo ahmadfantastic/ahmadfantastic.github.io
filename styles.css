@@ -78,6 +78,18 @@ h1 {
   letter-spacing: -0.02em;
 }
 
+.degree-info {
+  margin-top: 0;
+  text-wrap: balance;
+}
+
+.degree-status {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
 h2 {
   font-size: 1.4rem;
   font-weight: 500;
@@ -216,56 +228,6 @@ section {
   scroll-margin-top: 1rem;
   animation: fadeIn 0.8s ease-out;
   width: 100%;
-}
-
-/* Availability notice */
-.availability-note {
-  margin-top: 1.25rem;
-  padding: 1rem 1.15rem;
-  border: 1px solid var(--border-color);
-  border-left: 4px solid var(--accent-color);
-  background-color: rgba(74, 116, 185, 0.035);
-  border-radius: 4px;
-  box-shadow: 0 2px 8px var(--shadow-color);
-}
-
-.availability-title {
-  margin: 0 0 0.7rem;
-  color: var(--accent-color);
-  font-weight: 600;
-  font-size: 1em;
-  padding: 0;
-  border: 0;
-  letter-spacing: normal;
-}
-
-.availability-options {
-  border-top: 1px solid var(--border-color);
-}
-
-.availability-option {
-  display: grid;
-  grid-template-columns: 6.5rem minmax(0, 1fr);
-  gap: 0.75rem;
-  align-items: start;
-  padding: 0.65rem 0 0;
-}
-
-.availability-option + .availability-option {
-  margin-top: 0.65rem;
-  border-top: 1px solid var(--border-color);
-}
-
-.availability-option h3 {
-  margin: 0;
-  font-size: 0.95rem;
-  font-weight: 600;
-}
-
-.availability-option p {
-  margin: 0;
-  color: var(--text-secondary);
-  font-size: 0.9rem;
 }
 
 /* Publication styles */
@@ -792,20 +754,6 @@ strong {
   .social-links-header {
     flex-wrap: wrap;
     justify-content: center;
-  }
-
-  .availability-options {
-    border-top: 1px solid var(--border-color);
-  }
-
-  .availability-option {
-    grid-template-columns: 1fr;
-    gap: 0.15rem;
-    padding-top: 0.65rem;
-  }
-
-  .availability-option + .availability-option {
-    margin-top: 0.65rem;
   }
 
   /* Disable right-moving hover animations on mobile */
