@@ -625,6 +625,25 @@ strong {
   right: 24px;
 }
 
+.modal-caption {
+  width: min(85%, 36rem);
+  margin: 1rem auto 0;
+  padding-bottom: 5rem;
+  color: #fff;
+  text-align: center;
+  font: 400 0.95rem/1.5 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.modal:has(.modal-caption:not([hidden])) {
+  box-sizing: border-box;
+  padding-top: clamp(55px, 10vh, 100px);
+}
+
+.modal:has(.modal-caption:not([hidden])) .modal-content {
+  max-height: max(130px, 100vh - 265px);
+  max-width: min(92%, 100vw - 160px);
+}
+
 .modal-counter {
   position: fixed;
   left: 50%;
@@ -953,6 +972,10 @@ strong {
 }
 
 @media (max-width: 480px) {
+  .modal:has(.modal-caption:not([hidden])) .modal-content {
+    max-width: 92%;
+  }
+
   .projects-page {
     padding: 0.9rem;
   }

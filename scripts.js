@@ -4,6 +4,7 @@ let showingSelected = true;
 let modalGallery = [];
 let modalGalleryIndex = 0;
 let modalGalleryAlt = '';
+let modalGalleryCaptions = [];
 let modalReturnFocus = null;
 
 // Initialize the page
@@ -72,7 +73,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
       if (images.length > 0) {
         modalReturnFocus = button;
-        openGallery(images, button.dataset.galleryAlt || 'Project screenshot', 0);
+        const captions = button.dataset.captions?.split('|') || [];
+        openGallery(images, button.dataset.galleryAlt || 'Project screenshot', 0, captions);
       }
     });
   });
@@ -306,12 +308,13 @@ function openModal(imageSrc) {
   openGallery([imageSrc], 'Publication image', 0);
 }
 
-function openGallery(images, altText, startIndex) {
+function openGallery(images, altText, startIndex, captions = []) {
   const modal = document.getElementById('imageModal');
   const modalImg = document.getElementById('modalImage');
   if (!modal || !modalImg || !images || images.length === 0) return;
 
   modalGallery = images;
+  modalGalleryCaptions = captions;
   modalGalleryIndex = Math.min(Math.max(startIndex || 0, 0), images.length - 1);
   modalGalleryAlt = altText || 'Image preview';
   modal.style.display = "block";
@@ -333,6 +336,13 @@ function showGalleryImage() {
   if (!modalImg || modalGallery.length === 0) return;
 
   modalImg.src = modalGallery[modalGalleryIndex];
+  const caption = document.getElementById('modalCaption');
+  if (caption) {
+    caption.textContent = modalGalleryCaptions[modalGalleryIndex] || '';
+    caption.hidden = !caption.textContent;
+    if (caption.hidden) modalImg.removeAttribute('aria-describedby');
+    else modalImg.setAttribute('aria-describedby', caption.id);
+  }
   modalImg.alt = modalGallery.length > 1
     ? `${modalGalleryAlt}, image ${modalGalleryIndex + 1} of ${modalGallery.length}`
     : modalGalleryAlt;
